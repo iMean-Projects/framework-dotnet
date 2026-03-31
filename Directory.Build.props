@@ -1,0 +1,77 @@
+<Project>
+
+  <!-- ============================================================ -->
+  <!--  Propriétés communes à tous les projets                      -->
+  <!-- ============================================================ -->
+  <PropertyGroup>
+    <LangVersion>preview</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+
+    <!-- Chemins de sortie uniformisés -->
+    <BaseOutputPath>$(MSBuildThisFileDirectory)artifacts\bin\$(MSBuildProjectName)</BaseOutputPath>
+    <BaseIntermediateOutputPath>$(MSBuildThisFileDirectory)artifacts\obj\$(MSBuildProjectName)</BaseIntermediateOutputPath>
+  </PropertyGroup>
+
+  <!-- ============================================================ -->
+  <!--  Métadonnées NuGet communes (uniquement pour src/)           -->
+  <!-- ============================================================ -->
+  <PropertyGroup Condition="$(MSBuildProjectFullPath.Contains('\src\')) or $(MSBuildProjectFullPath.Contains('/src/'))">
+    <Authors>iMean</Authors>
+    <Company>iMean</Company>
+    <Product>iMean.Framework</Product>
+    <Copyright>Copyright © iMean $([System.DateTime]::UtcNow.Year)</Copyright>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/iMean-Projects/framework-dotnet</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/iMean-Projects/framework-dotnet</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>icon.png</PackageIcon>
+
+    <!-- Génération du package NuGet activée -->
+    <IsPackable>true</IsPackable>
+
+    <!-- Inclusion des symboles pour le débogage (format recommandé) -->
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+
+    <!-- Source Link : lie les symboles au code source GitHub -->
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <ContinuousIntegrationBuild Condition="'$(GITHUB_ACTIONS)' == 'true'">true</ContinuousIntegrationBuild>
+  </PropertyGroup>
+
+  <!-- ============================================================ -->
+  <!--  Projets de tests : non packageables                         -->
+  <!-- ============================================================ -->
+  <PropertyGroup Condition="$(MSBuildProjectFullPath.Contains('\tests\')) or $(MSBuildProjectFullPath.Contains('/tests/'))">
+    <IsPackable>false</IsPackable>
+    <IsPublishable>false</IsPublishable>
+  </PropertyGroup>
+
+  <!-- ============================================================ -->
+  <!--  Samples : non packageables                                  -->
+  <!-- ============================================================ -->
+  <PropertyGroup Condition="$(MSBuildProjectFullPath.Contains('\samples\')) or $(MSBuildProjectFullPath.Contains('/samples/'))">
+    <IsPackable>false</IsPackable>
+    <IsPublishable>false</IsPublishable>
+  </PropertyGroup>
+
+  <!-- ============================================================ -->
+  <!--  MinVer : versioning automatique via tags Git                -->
+  <!-- ============================================================ -->
+  <ItemGroup Condition="$(MSBuildProjectFullPath.Contains('\src\')) or $(MSBuildProjectFullPath.Contains('/src/'))">
+    <PackageReference Include="MinVer" PrivateAssets="All" />
+  </ItemGroup>
+
+  <!-- ============================================================ -->
+  <!--  Source Link (GitHub)                                        -->
+  <!-- ============================================================ -->
+  <ItemGroup Condition="$(MSBuildProjectFullPath.Contains('\src\')) or $(MSBuildProjectFullPath.Contains('/src/'))">
+    <PackageReference Include="Microsoft.SourceLink.GitHub" PrivateAssets="All" />
+  </ItemGroup>
+
+</Project>
