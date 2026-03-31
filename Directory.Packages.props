@@ -1,0 +1,38 @@
+<Project>
+
+  <PropertyGroup>
+    <!-- Active le Central Package Management pour tout le repository -->
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <!-- Interdit l'utilisation de VersionOverride dans les .csproj sauf exception explicite -->
+    <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
+  </PropertyGroup>
+
+  <!-- ============================================================ -->
+  <!--  Versioning                                                  -->
+  <!-- ============================================================ -->
+  <ItemGroup Label="Versioning">
+    <PackageVersion Include="MinVer" Version="6.0.0" />
+    <PackageVersion Include="Microsoft.SourceLink.GitHub" Version="8.0.0" />
+  </ItemGroup>
+
+  <!-- ============================================================ -->
+  <!--  Tests                                                       -->
+  <!-- ============================================================ -->
+  <ItemGroup Label="Tests">
+    <PackageVersion Include="xunit" Version="2.9.3" />
+    <PackageVersion Include="xunit.runner.visualstudio" Version="2.8.2" />
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
+    <PackageVersion Include="FluentAssertions" Version="8.2.0" />
+    <PackageVersion Include="NSubstitute" Version="5.3.0" />
+    <PackageVersion Include="NSubstitute.Analyzers.CSharp" Version="1.0.17" />
+    <PackageVersion Include="coverlet.collector" Version="6.0.4" />
+  </ItemGroup>
+
+  <!-- ============================================================ -->
+  <!--  Framework — dépendances à compléter au fur et à mesure      -->
+  <!-- ============================================================ -->
+  <ItemGroup Label="Framework">
+    <!-- ex: <PackageVersion Include="Microsoft.Extensions.Hosting" Version="10.0.0" /> -->
+  </ItemGroup>
+
+</Project>
